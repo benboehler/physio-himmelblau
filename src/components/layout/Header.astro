@@ -1,14 +1,24 @@
 ---
+import { Image } from "astro:assets";
 import logo from "../../assets/physio_himmelblau_web.png";
+
+// On mobile object-cover scales the entire banner to 8rem high before cropping.
+const mobileWidth = 8 * logo.width / logo.height;
 ---
 
 <!-- ========== HEADER ========== -->
 <header class="w-full overflow-hidden">
     <a href="/" aria-label="physio himmelblau" class="block w-full">
-        <img 
-            src={logo.src} 
-            alt="physio himmelblau" 
-            class="w-full h-32 object-cover object-center md:h-auto md:object-contain block" 
+        <Image
+            src={logo}
+            format="webp"
+            widths={[960, 1280, 1536, 1920, 2560, 2880, 3840, logo.width]}
+            sizes={`(min-width: 48rem) 100vw, ${mobileWidth}rem`}
+            style={{ aspectRatio: `${logo.width} / ${logo.height}` }}
+            alt="physio himmelblau"
+            class="w-full h-32 object-cover object-center md:h-auto md:object-contain block"
+            loading="eager"
+            fetchpriority="high"
         />
     </a>
 </header>

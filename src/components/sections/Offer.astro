@@ -9,7 +9,7 @@ import ImageCard from '../ui/ImageCard.astro';
 <div class="section-grid">
     {offers.map(({ image, title }) => (
         <div class="col-span-12 md:col-span-4">
-            <ImageCard src={image.src} alt={title} text={title} />
+            <ImageCard src={image} alt={title} text={title} />
         </div>
     ))}
 </div>

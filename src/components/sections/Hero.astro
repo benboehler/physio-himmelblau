@@ -8,7 +8,8 @@ import ImageCard from "../ui/ImageCard.astro";
     <div class="col-span-12 md:col-span-8">
         <ImageCard
             textPosition="below"
-            src={portrait.src}
+            src={portrait}
+            featured
             alt="Portrait"
             text="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum."
         />
@@ -17,7 +18,7 @@ import ImageCard from "../ui/ImageCard.astro";
     <div class="col-span-12 md:col-span-4">
         <ImageCard
             textPosition="below"
-            src={movementAnimation}
+            src={{ url: movementAnimation, width: 640, height: 360 }}
             alt="Eine Comicfigur hinkt mit Rückenschmerzen aus der Praxis und kommt fröhlich zurückgelaufen, macht einen Freudensprung und winkt."
             text="Deiner Gesundheit zu Liebe."
             imgClass="h-96 md:h-96"

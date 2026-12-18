@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import portraitHoch from '../../assets/ueberMichPortrait.png';
 ---
 
@@ -9,8 +10,10 @@ import portraitHoch from '../../assets/ueberMichPortrait.png';
     <div class="col-span-12 md:col-span-4">
         <div class="flex flex-col gap-4">
             <div class="h-96 md:h-128">
-                <img class="animate-image w-full h-full object-cover rounded-3xl" src={portraitHoch.src}
-                     alt="Portrait" fetchpriority="high"/>
+                <Image class="animate-image w-full h-full object-cover rounded-3xl" src={portraitHoch}
+                       alt="Portrait" loading="lazy" format="avif" quality={80}
+                       widths={[400, 512, portraitHoch.width]}
+                       sizes="(min-width: 48rem) 25rem, calc(100vw - 2rem)" />
             </div>
         </div>
     </div>

@@ -12,11 +12,11 @@ Innerhalb deines Astro-Projekts findest du folgende Ordner und Dateien:
 │   └── favicon.svg
 ├── src
 │   ├── assets
-│   │   └── astro.svg
+│   │   └── physio_himmelblau_web.png
 │   ├── components
-│   │   └── Welcome.astro
+│   │   └── layout/FirstHome.astro
 │   ├── layouts
-│   │   └── Layout.astro
+│   │   └── FirstLayout.astro
 │   └── pages
 │       └── index.astro
 ├── package.json

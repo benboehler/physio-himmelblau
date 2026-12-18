@@ -3,59 +3,24 @@ import { site } from "../../config/site";
 ---
 
 <!-- ========== FOOTER ========== -->
-<footer class="mt-auto w-full pt-10 px-4 sm:px-6 lg:px-8 mx-auto bg-himmelblau">
+<footer id="fusszeile" tabindex="-1" class="mt-auto w-full pt-10 px-4 sm:px-6 lg:px-8 mx-auto bg-himmelblau">
     <!-- Grid -->
     <div class="text-center">
         <div class="flex flex-wrap justify-center items-center gap-x-2 gap-y-2">
-            <a class="flex-none text-lg md:text-xl font-semibold text-white hover:text-white/80 transition-colors" href="/"
-               aria-label="physio himmelblau">{site.legalName}</a>
-            <span class="text-white hidden md:inline">·</span>
-            <a class="flex-none text-lg md:text-xl font-semibold text-white hover:text-white/80 transition-colors" href="/agb"
-               aria-label="physio himmelblau">AGB</a>
-            <span class="text-white hidden md:inline">·</span>
+            <a class="flex-none text-lg md:text-xl font-semibold text-white hover:text-white/80 transition-colors" href="/">{site.legalName}</a>
+            <span aria-hidden="true" class="text-white hidden md:inline">·</span>
+            <a class="flex-none text-lg md:text-xl font-semibold text-white hover:text-white/80 transition-colors" href="/agb">AGB</a>
+            <span aria-hidden="true" class="text-white hidden md:inline">·</span>
             <a class="flex-none text-lg md:text-xl font-semibold text-white hover:text-white/80 transition-colors"
-               href="/datenschutz" aria-label="physio himmelblau">Datenschutzerklärung</a>
-            <span class="text-white hidden md:inline">·</span>
+               href="/datenschutz">Datenschutzerklärung</a>
+            <span aria-hidden="true" class="text-white hidden md:inline">·</span>
             <a class="flex-none text-lg md:text-xl font-semibold text-white hover:text-white/80 transition-colors"
-               href="/impressum" aria-label="physio himmelblau">Impressum</a>
+               href="/impressum">Impressum</a>
         </div>
-        <!-- End Col -->
-
-        <!--
-        <div class="mt-2">
-            <ul class="text-center">
-                <li class="inline-block relative pe-8 last:pe-0 last-of-type:before:hidden before:absolute before:top-1/2 before:inset-e-3 before:-translate-y-1/2 before:content-['/'] before:text-white">
-                    <a class="inline-flex gap-x-2 text-sm text-white hover:text-white/80 transition-colors" href="/#">
-                        start
-                    </a>
-                </li>
-                <li class="inline-block relative pe-8 last:pe-0 last-of-type:before:hidden before:absolute before:top-1/2 before:inset-e-3 before:-translate-y-1/2 before:content-['/'] before:text-white">
-                    <a class="inline-flex gap-x-2 text-sm text-white hover:text-white/80 transition-colors"
-                       href="/#angebot">
-                        angebot
-                    </a>
-                </li>
-                <li class="inline-block relative pe-8 last:pe-0 last-of-type:before:hidden before:absolute before:top-1/2 before:inset-e-3 before:-translate-y-1/2 before:content-['/'] before:text-white">
-                    <a class="inline-flex gap-x-2 text-sm text-white hover:text-white/80 transition-colors"
-                       href="/#ueber-mich">
-                        über mich
-                    </a>
-                </li>
-                <li class="inline-block relative pe-8 last:pe-0 last-of-type:before:hidden before:absolute before:top-1/2 before:inset-e-3 before:-translate-y-1/2 before:content-['/'] before:text-white">
-                    <a class="inline-flex gap-x-2 text-sm text-white hover:text-white/80 transition-colors"
-                       href="/#kontakt">
-                        kontakt
-                    </a>
-                </li>
-            </ul>
-        </div>
-        -->
-        <!-- End Col -->
-
         <div class="mt-8">
             <p class="text-muted-foreground-1">
                 Webseite erstellt von <a
-                    class="text-muted-foreground-1 decoration-2 hover:text-creaocchio focus:outline-hidden focus:underline font-medium"
+                    class="text-muted-foreground-1 decoration-2 hover:text-creaocchio focus:underline font-medium"
                     href="https://creaocchio.ch/" target="_blank" rel="noopener noreferrer">CreaOcchio GmbH</a>
             </p>
         </div>

@@ -1,0 +1,11 @@
+---
+import { site } from "../../config/site";
+interface Props {
+    class: string;
+}
+---
+
+<p class={Astro.props.class}>
+    Für Terminanfragen oder Informationen <a href={site.phoneHref}>rufen Sie mich an</a> oder <a href={`mailto:${site.email}`}>senden Sie mir bitte eine Mail</a>.
+    Ich melde mich so bald wie möglich bei Ihnen zurück.
+</p>

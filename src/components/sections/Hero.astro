@@ -1,17 +1,19 @@
 ---
+import { site } from "../../config/site";
 import portrait from '../../assets/homePortrait.png';
 import movementAnimation from '../../assets/physio-film.webp?url';
 import movementStill from '../../assets/physio-film-still.webp';
 import ImageCard from "../ui/ImageCard.astro";
 ---
 
+<h1 class="sr-only">{site.name} – Physiotherapie in {site.address.city}</h1>
 <div class="section-grid mt-4">
     <div class="col-span-12 md:col-span-8">
         <ImageCard
             textPosition="below"
             src={portrait}
             featured
-            alt="Portrait"
+            alt="Physiotherapeutin auf einer Behandlungsliege in der Praxis"
             text="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum."
         />
     </div>

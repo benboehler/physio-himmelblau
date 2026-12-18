@@ -7,33 +7,32 @@ interface Props {
 }
 
 const { standalone = false, legal = false } = Astro.props;
-const phone = { label: "Telefon", href: "tel:" + site.phone.replaceAll(" ", ""), value: site.phone };
+const Heading = standalone ? "h2" : "h3";
+const phone = { label: "Telefon", href: site.phoneHref, value: site.phone };
 const email = { label: "E-Mail", href: "mailto:" + site.email, value: site.email };
 const links = standalone ? [phone, email] : [email, phone];
 ---
 
-<h5 class:list={["text-lg font-bold", standalone && "mt-3"]}>
+<Heading class:list={["text-lg font-bold", standalone && "mt-3"]}>
     {legal ? site.legalName : site.name}
-</h5>
-<div class={standalone ? "mb-8" : undefined}>
+</Heading>
+<address class:list={["not-italic", standalone && "mb-8"]}>
     {!legal && (
         <p>
             {site.therapistName}<br/>
             {site.therapistQualifications}
         </p>
     )}
-    <a>
-        {site.address.location} <br/>
-        {site.address.street} <br/>
-        {site.address.postalCode} {site.address.city}
-    </a>
-</div>
+    {site.address.location} <br/>
+    {site.address.street} <br/>
+    {site.address.postalCode} {site.address.city}
+</address>
 
 <slot />
 
 {links.map(({ label, href, value }) => (
     <>
-        <h5 class="text-lg font-bold mt-8">{label}</h5>
+        <Heading class="text-lg font-bold mt-8">{label}</Heading>
         <div>
             <a href={href} class="hover:underline">{value}</a>
         </div>

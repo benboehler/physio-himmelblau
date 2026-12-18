@@ -53,3 +53,35 @@ body > footer {
     @apply text-2xl font-bold mb-4;
   }
 }
+
+/* Keep keyboard shortcuts outside the layout until they receive focus. */
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: white;
+  color: var(--color-navigation);
+  transform: translateY(calc(-100% - 2rem));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+a:focus-visible,
+iframe:focus-visible {
+  outline: 3px solid #102e49;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+
+header > a:focus-visible {
+  outline-offset: -4px;
+}
+
+/* A keyboard jump can reach the contact links before the scroll fade ends. */
+.section-inner:has(:focus-visible) {
+  opacity: 1 !important;
+}

@@ -29,11 +29,11 @@
             const content = panel.querySelector<HTMLElement>('.section-content');
             if (!content) return;
 
-            // Reveal the next panel only after the previous fade completes.
+            // Opacity keeps off-screen sections available to assistive technology.
             const inner = panel.querySelector<HTMLElement>('.section-inner');
             if (index > 0 && inner) {
-                gsap.fromTo(inner, { autoAlpha: 0 }, {
-                    autoAlpha: 1,
+                gsap.fromTo(inner, { opacity: 0 }, {
+                    opacity: 1,
                     ease: 'none',
                     scrollTrigger: {
                         trigger: panel,
@@ -64,7 +64,7 @@
                 .fromTo(content, { scale: 1 }, { scale: 0.96, duration: 0.8, ease: 'none' }, 0.2)
                 // Leave a reading interval at full opacity, then fade over
                 // 22% of the viewport. No incoming text overlaps this fade.
-                .fromTo(content, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.22, ease: 'none' }, 0.2);
+                .fromTo(content, { opacity: 1 }, { opacity: 0, duration: 0.22, ease: 'none' }, 0.2);
         });
     });
 </script>

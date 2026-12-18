@@ -35,10 +35,12 @@ const pageTitle = title ? title + " | " + site.name : site.name.toLowerCase();
     <title>{pageTitle}</title>
 </head>
 <body>
+<a class="skip-link" href="#inhalt">Zum Hauptinhalt</a>
+{homeWithNavigation && <a class="skip-link" href="#kontakt">Direkt zur Terminanfrage</a>}
 <Header/>
 <BackgroundHimmelblau/>
-<slot/>
 {homeWithNavigation && <StickyFooter/>}
+<slot/>
 <Footer/>
 </body>
 </html>

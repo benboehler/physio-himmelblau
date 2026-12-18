@@ -1,4 +1,6 @@
 ---
+import { site } from "../../config/site";
+import ContactDetails from "../ui/ContactDetails.astro";
 ---
 
 <div class="flex justify-center items-center mb-4">
@@ -8,34 +10,18 @@
 <div class="max-w-4xl mx-auto px-4 py-8 text-lg hyphens-auto" lang="de">
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">Betreiberin der Website</h2>
-        <h5 class="text-lg font-bold">Physio Himmelblau Kaufmann</h5>
-        <div>
-            <a>
-                Praxis im Hotel Zurzacherhof <br/>
-                Doktor-Martin-Erb Strasse 5 <br/>
-                5330 Bad Zurzach
-            </a>
-        </div>
-        <h5 class="text-lg font-bold mt-8">E-Mail</h5>
-        <div>
-            <a href="mailto:info@physio-himmelblau.ch" class="hover:underline">info@physio-himmelblau.ch</a>
-        </div>
-
-        <h5 class="text-lg font-bold mt-8">Telefon</h5>
-        <div>
-            <a href="tel:+41794072244" class="hover:underline">+41 79 407 22 44</a>
-        </div>
+        <ContactDetails legal />
     </section>
 
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">Haftungsausschluss</h2>
         <p class="mb-4">
-            Die Inhalte dieser Website wurden mit grösstmöglicher Sorgfalt erstellt. Physio Himmelblau Kaufmann ist
+            Die Inhalte dieser Website wurden mit grösstmöglicher Sorgfalt erstellt. {site.legalName} ist
             bemüht, richtige, vollständige und aktuelle Informationen bereitzustellen. Dennoch wird keine Gewähr für die
             Richtigkeit, Vollständigkeit und Aktualität der Inhalte übernommen.
         </p>
         <p class="mb-4">
-            Physio Himmelblau Kaufmann behält sich das Recht vor, Inhalte dieser Website jederzeit und ohne
+            {site.legalName} behält sich das Recht vor, Inhalte dieser Website jederzeit und ohne
             Vorankündigung zu ändern, ergänzen oder zu entfernen.
         </p>
         <p>
@@ -50,7 +36,7 @@
         <h2 class="text-2xl font-bold mb-4">Externe Links</h2>
         <p>
             Diese Website kann Links zu externen Websites enthalten. Für Inhalte, Verfügbarkeit, Richtigkeit und
-            Aktualität externer Websites übernimmt Physio Himmelblau Kaufmann keine Verantwortung. Für illegale,
+            Aktualität externer Websites übernimmt {site.legalName} keine Verantwortung. Für illegale,
             fehlerhafte oder unvollständige Inhalte sowie für Schäden, die aus der Nutzung verlinkter Seiten entstehen,
             haftet ausschliesslich der jeweilige Anbieter der verlinkten Website.
         </p>
@@ -61,7 +47,7 @@
         <p>
             Die Inhalte dieser Website, insbesondere Texte, Bilder, Logos und Gestaltungselemente, sind urheberrechtlich
             geschützt, sofern nicht anders angegeben. Eine Verwendung, Vervielfältigung oder Weiterverbreitung der
-            Inhalte ist nur mit vorheriger schriftlicher Zustimmung von Physio Himmelblau Kaufmann erlaubt.
+            Inhalte ist nur mit vorheriger schriftlicher Zustimmung von {site.legalName} erlaubt.
         </p>
     </section>
 
@@ -79,8 +65,7 @@
         </p>
         <p>
             Der Nutzung der im Impressum veröffentlichten Kontaktdaten zu Werbezwecken wird ausdrücklich widersprochen.
-            Bei unverlangt zugesandter Werbung oder Informationsmaterialien behält sich Physio Himmelblau Kaufmann
-            rechtliche Schritte vor.
+            Bei unverlangt zugesandter Werbung oder Informationsmaterialien behält sich {site.legalName} rechtliche Schritte vor.
         </p>
     </section>
 </div>

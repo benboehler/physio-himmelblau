@@ -1,24 +1,27 @@
 ---
+import MaintenanceLayout from '../../layouts/MaintenanceLayout.astro';
 import creaocchioLogo from '../../assets/creaocchioLogo.svg';
 import background from '../../assets/background.svg';
 ---
 
-<div id="container">
-	<img id="background" src={background.src} alt="" fetchpriority="high" />
-	<main>
-		<section id="hero">
-			<h1>
-				Webseite derzeit in Bearbeitung
-			</h1>
-			<h2>
-				Bitte schauen Sie später noch einmal vorbei!
-			</h2>
-			<a href="https://creaocchio.ch/" target="_blank" rel="noopener noreferrer"
-			><img src={creaocchioLogo.src} width="350" height="48" alt="Astro Homepage" /></a
-			>
-		</section>
-	</main>
-</div>
+<MaintenanceLayout>
+	<div id="container">
+		<img id="background" src={background.src} alt="" fetchpriority="high" />
+		<main>
+			<section id="hero">
+				<h1>
+					Webseite derzeit in Bearbeitung
+				</h1>
+				<h2>
+					Bitte schauen Sie später noch einmal vorbei!
+				</h2>
+				<a href="https://creaocchio.ch/" target="_blank" rel="noopener noreferrer"
+				><img src={creaocchioLogo.src} width="350" height="48" alt="Astro Homepage" /></a
+				>
+			</section>
+		</main>
+	</div>
+</MaintenanceLayout>
 
 <style>
 	#background {

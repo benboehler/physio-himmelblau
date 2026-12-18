@@ -1,4 +1,6 @@
 ---
+import { site } from "../../config/site";
+import ContactDetails from "../ui/ContactDetails.astro";
 ---
 
 <div class="flex justify-center items-center mb-4">
@@ -9,29 +11,13 @@
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">1. Verantwortliche Stelle</h2>
         <p class="mb-2">Verantwortlich für die Bearbeitung von Personendaten auf dieser Website ist:</p>
-        <h5 class="text-lg font-bold">Physio Himmelblau Kaufmann</h5>
-        <div>
-            <a>
-                Praxis im Hotel Zurzacherhof <br/>
-                Doktor-Martin-Erb Strasse 5 <br/>
-                5330 Bad Zurzach
-            </a>
-        </div>
-        <h5 class="text-lg font-bold mt-8">E-Mail</h5>
-        <div>
-            <a href="mailto:info@physio-himmelblau.ch" class="hover:underline">info@physio-himmelblau.ch</a>
-        </div>
-
-        <h5 class="text-lg font-bold mt-8">Telefon</h5>
-        <div>
-            <a href="tel:+41794072244" class="hover:underline">+41 79 407 22 44</a>
-        </div>
+        <ContactDetails legal />
     </section>
 
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">2. Allgemeine Hinweise</h2>
         <p class="mb-4">
-            Der Schutz Ihrer persönlichen Daten ist Physio Himmelblau Kaufmann wichtig. Diese Website dient der
+            Der Schutz Ihrer persönlichen Daten ist {site.legalName} wichtig. Diese Website dient der
             allgemeinen Information über die Praxis, die angebotenen physiotherapeutischen Leistungen sowie die
             Kontaktmöglichkeiten.
         </p>
@@ -107,7 +93,7 @@
         <h2 class="text-2xl font-bold mb-4">7. Externe Links</h2>
         <p>
             Diese Website kann Links zu externen Websites enthalten. Für den Inhalt und den Datenschutz externer
-            Websites ist der jeweilige Anbieter verantwortlich. Physio Himmelblau Kaufmann hat keinen Einfluss darauf,
+            Websites ist der jeweilige Anbieter verantwortlich. {site.legalName} hat keinen Einfluss darauf,
             welche Daten externe Anbieter erheben oder bearbeiten.
         </p>
     </section>
@@ -134,14 +120,14 @@
             berechtigten Interessen entgegenstehen.
         </p>
         <p>
-            Für Datenschutzanliegen können Sie sich jederzeit an Physio Himmelblau Kaufmann wenden.
+            Für Datenschutzanliegen können Sie sich jederzeit an {site.legalName} wenden.
         </p>
     </section>
 
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">10. Datensicherheit</h2>
         <p class="mb-4">
-            Physio Himmelblau Kaufmann trifft angemessene technische und organisatorische Massnahmen, um die Website und
+            {site.legalName} trifft angemessene technische und organisatorische Massnahmen, um die Website und
             allfällige bearbeitete Daten vor Verlust, Missbrauch, unbefugtem Zugriff oder unberechtigter Offenlegung zu
             schützen.
         </p>
@@ -153,7 +139,7 @@
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">11. Änderungen dieser Datenschutzerklärung</h2>
         <p class="mb-4">
-            Physio Himmelblau Kaufmann kann diese Datenschutzerklärung jederzeit anpassen. Es gilt die jeweils aktuelle,
+            {site.legalName} kann diese Datenschutzerklärung jederzeit anpassen. Es gilt die jeweils aktuelle,
             auf dieser Website veröffentlichte Version.
         </p>
         <p><strong>Stand: Juli 2026</strong></p>

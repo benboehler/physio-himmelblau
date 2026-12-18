@@ -1,7 +1,5 @@
 ---
-import angebot1 from '../../assets/angebot1.jpg';
-import angebot2 from '../../assets/angebot2.jpg';
-import angebot3 from '../../assets/angebot3.jpg';
+import { offers } from '../../data/offers';
 import ImageCard from '../ui/ImageCard.astro';
 ---
 
@@ -9,31 +7,9 @@ import ImageCard from '../ui/ImageCard.astro';
     <h1 class="text-4xl md:text-6xl text-white">angebot</h1>
 </div>
 <div class="grid grid-cols-12 gap-4 mt-12 mb-20">
-    <div class="col-span-12 md:col-span-4">
-        <ImageCard src={angebot1.src} alt="Angebot 1" text="Angebot 1" />
-    </div>
-    <div class="col-span-12 md:col-span-4">
-        <ImageCard src={angebot2.src} alt="Angebot 2" text="Angebot 2" />
-    </div>
-    <div class="col-span-12 md:col-span-4">
-        <ImageCard src={angebot3.src} alt="Angebot 3" text="Angebot 3" />
-    </div>
-    <div class="col-span-12 md:col-span-4">
-        <ImageCard src={angebot1.src} alt="Angebot 4" text="Angebot 4" />
-    </div>
-    <div class="col-span-12 md:col-span-4">
-        <ImageCard src={angebot2.src} alt="Angebot 5" text="Angebot 5" />
-    </div>
-    <div class="col-span-12 md:col-span-4">
-        <ImageCard src={angebot3.src} alt="Angebot 6" text="Angebot 6" />
-    </div>
-    <div class="col-span-12 md:col-span-4">
-        <ImageCard src={angebot1.src} alt="Angebot 7" text="Angebot 7" />
-    </div>
-    <div class="col-span-12 md:col-span-4">
-        <ImageCard src={angebot2.src} alt="Angebot 8" text="Angebot 8" />
-    </div>
-    <div class="col-span-12 md:col-span-4">
-        <ImageCard src={angebot3.src} alt="Angebot 9" text="Angebot 9" />
-    </div>
+    {offers.map(({ image, title }) => (
+        <div class="col-span-12 md:col-span-4">
+            <ImageCard src={image.src} alt={title} text={title} />
+        </div>
+    ))}
 </div>

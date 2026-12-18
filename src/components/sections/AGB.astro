@@ -1,4 +1,5 @@
 ---
+import { site } from "../../config/site";
 ---
 
 <div class="flex justify-center items-center mb-4">
@@ -9,7 +10,7 @@
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">1. Geltungsbereich</h2>
         <p class="mb-4">
-            Diese Website wird von <strong>Physio Himmelblau Kaufmann</strong>, mit Sitz in <strong>Bad Zurzach, Kanton
+            Diese Website wird von <strong>{site.legalName}</strong>, mit Sitz in <strong>{site.address.city}, Kanton
             Aargau, Schweiz</strong>, betrieben.
         </p>
         <p>
@@ -22,7 +23,7 @@
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">2. Zweck der Website</h2>
         <p class="mb-4">
-            Die Inhalte dieser Website dienen der allgemeinen Information über Physio Himmelblau Kaufmann, die
+            Die Inhalte dieser Website dienen der allgemeinen Information über {site.legalName}, die
             angebotenen physiotherapeutischen Leistungen, Kontaktmöglichkeiten, Öffnungszeiten sowie allgemeine
             Informationen rund um Physiotherapie und Gesundheit.
         </p>
@@ -53,11 +54,11 @@
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">4. Terminvereinbarungen und Anfragen</h2>
         <p class="mb-4">
-            Anfragen über E-Mail oder Telefon sind unverbindlich, bis sie von Physio Himmelblau Kaufmann bestätigt
+            Anfragen über E-Mail oder Telefon sind unverbindlich, bis sie von {site.legalName} bestätigt
             wurden.
         </p>
         <p>
-            Physio Himmelblau Kaufmann bemüht sich, Anfragen zeitnah zu bearbeiten. Es besteht jedoch kein Anspruch auf
+            {site.legalName} bemüht sich, Anfragen zeitnah zu bearbeiten. Es besteht jedoch kein Anspruch auf
             eine bestimmte Reaktionszeit, eine Terminvergabe oder eine Behandlung.
         </p>
     </section>
@@ -65,12 +66,12 @@
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">5. Inhalte der Website</h2>
         <p class="mb-4">
-            Physio Himmelblau Kaufmann bemüht sich, die Inhalte dieser Website sorgfältig, aktuell und korrekt
+            {site.legalName} bemüht sich, die Inhalte dieser Website sorgfältig, aktuell und korrekt
             bereitzustellen. Dennoch kann keine Gewähr für die Vollständigkeit, Richtigkeit und Aktualität der Inhalte
             übernommen werden.
         </p>
         <p>
-            Physio Himmelblau Kaufmann kann Inhalte dieser Website jederzeit ohne Vorankündigung ändern, ergänzen oder
+            {site.legalName} kann Inhalte dieser Website jederzeit ohne Vorankündigung ändern, ergänzen oder
             entfernen.
         </p>
     </section>
@@ -78,7 +79,7 @@
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">6. Verfügbarkeit der Website</h2>
         <p class="mb-4">
-            Physio Himmelblau Kaufmann übernimmt keine Gewähr dafür, dass diese Website jederzeit fehlerfrei,
+            {site.legalName} übernimmt keine Gewähr dafür, dass diese Website jederzeit fehlerfrei,
             unterbruchsfrei oder vollständig verfügbar ist.
         </p>
         <p>
@@ -93,7 +94,7 @@
             Die Nutzung dieser Website erfolgt auf eigenes Risiko.
         </p>
         <p class="mb-4">
-            Physio Himmelblau Kaufmann haftet, soweit gesetzlich zulässig, nicht für direkte oder indirekte Schäden,
+            {site.legalName} haftet, soweit gesetzlich zulässig, nicht für direkte oder indirekte Schäden,
             Folgeschäden, Datenverluste oder sonstige Nachteile, die aus dem Zugriff auf diese Website, der Nutzung der
             Inhalte oder der technischen Verfügbarkeit beziehungsweise Nichtverfügbarkeit der Website entstehen.
         </p>
@@ -107,7 +108,7 @@
         <h2 class="text-2xl font-bold mb-4">8. Externe Links</h2>
         <p class="mb-4">
             Diese Website kann Links zu Websites von Dritten enthalten. Für Inhalte, Verfügbarkeit, Sicherheit oder
-            Datenschutzpraktiken externer Websites übernimmt Physio Himmelblau Kaufmann keine Verantwortung.
+            Datenschutzpraktiken externer Websites übernimmt {site.legalName} keine Verantwortung.
         </p>
         <p>
             Der Zugriff auf externe Links erfolgt auf eigenes Risiko der Nutzerinnen und Nutzer.
@@ -123,14 +124,14 @@
         <p>
             Die Inhalte dürfen nur für den privaten Gebrauch verwendet werden. Jede weitergehende Nutzung, insbesondere
             Vervielfältigung, Veröffentlichung, Bearbeitung oder kommerzielle Verwendung, bedarf der vorgängigen
-            schriftlichen Zustimmung von Physio Himmelblau Kaufmann.
+            schriftlichen Zustimmung von {site.legalName}.
         </p>
     </section>
 
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">10. Datenschutz</h2>
         <p class="mb-4">
-            Informationen zur Bearbeitung von Personendaten durch Physio Himmelblau Kaufmann finden Sie in der separaten
+            Informationen zur Bearbeitung von Personendaten durch {site.legalName} finden Sie in der separaten
             Datenschutzerklärung.
         </p>
         <p>
@@ -142,7 +143,7 @@
     <section class="mb-8">
         <h2 class="text-2xl font-bold mb-4">11. Änderungen dieser Nutzungsbedingungen</h2>
         <p class="mb-4">
-            Physio Himmelblau Kaufmann kann diese allgemeinen Nutzungsbedingungen jederzeit anpassen. Die jeweils
+            {site.legalName} kann diese allgemeinen Nutzungsbedingungen jederzeit anpassen. Die jeweils
             aktuelle Version ist auf dieser Website veröffentlicht und gilt ab dem Zeitpunkt der Veröffentlichung.
         </p>
     </section>
@@ -153,7 +154,7 @@
             Es gilt schweizerisches Recht.
         </p>
         <p>
-            Soweit gesetzlich zulässig, ist der Gerichtsstand am Sitz von Physio Himmelblau Kaufmann beziehungsweise im
+            Soweit gesetzlich zulässig, ist der Gerichtsstand am Sitz von {site.legalName} beziehungsweise im
             Kanton Aargau.
         </p>
     </section>

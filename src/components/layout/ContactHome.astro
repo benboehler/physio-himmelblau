@@ -1,0 +1,21 @@
+---
+import PinnedPanelsAnimation from '../animations/PinnedPanelsAnimation.astro';
+import Contact from '../sections/Contact.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+    <PinnedPanelsAnimation />
+
+    <div id="container" class="w-full slides-wrapper">
+        <main>
+            <section class="section">
+                <div class="section-content">
+                    <div class="section-inner">
+                        <Contact standalone />
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import { site } from "../../config/site";
+
+interface Props {
+    standalone?: boolean;
+    legal?: boolean;
+}
+
+const { standalone = false, legal = false } = Astro.props;
+const phone = { label: "Telefon", href: "tel:" + site.phone.replaceAll(" ", ""), value: site.phone };
+const email = { label: "E-Mail", href: "mailto:" + site.email, value: site.email };
+const links = standalone ? [phone, email] : [email, phone];
+---
+
+<h5 class:list={["text-lg font-bold", standalone && "mt-3"]}>
+    {legal ? site.legalName : site.name}
+</h5>
+<div class={standalone ? "mb-8" : undefined}>
+    <a>
+        {site.address.location} <br/>
+        {site.address.street} <br/>
+        {site.address.postalCode} {site.address.city}
+    </a>
+</div>
+
+<slot />
+
+{links.map(({ label, href, value }) => (
+    <>
+        <h5 class="text-lg font-bold mt-8">{label}</h5>
+        <div>
+            <a href={href} class="hover:underline">{value}</a>
+        </div>
+    </>
+))}

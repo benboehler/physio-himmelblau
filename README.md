@@ -14,14 +14,36 @@ Innerhalb deines Astro-Projekts findest du folgende Ordner und Dateien:
 │   ├── assets
 │   │   └── physio_himmelblau_web.png
 │   ├── components
-│   │   └── layout/FirstHome.astro
+│   │   └── layout/ContactHome.astro
 │   ├── layouts
-│   │   └── FirstLayout.astro
+│   │   └── BaseLayout.astro
 │   └── pages
 │       └── index.astro
 ├── package.json
 └── deploy.txt
 ```
+
+## Startseite auswählen
+
+Ohne Einstellung zeigt die Website die Kontaktseite. Die Umgebungsvariable `SITE_MODE` wählt beim Start des Entwicklungsservers oder beim Build eine andere Variante.
+In PowerShell lässt sich die Vollversion vorübergehend so bauen:
+
+```powershell
+$env:SITE_MODE = "full"
+pnpm build
+Remove-Item Env:SITE_MODE
+```
+
+Die Auswahl gilt auch für `pnpm host-deploy`, solange die Variable gesetzt ist.
+
+| SITE_MODE | Startseite |
+| --- | --- |
+| `contact` | Kontaktseite (Standard) |
+| `full` | Vollversion mit Navigation und Angeboten |
+| `maintenance` | Wartungsseite |
+
+AGB, Datenschutz und Impressum bleiben in allen Varianten erreichbar.
+Kontaktdaten stehen in `src/config/site.ts`, die Angebote in `src/data/offers.ts`.
 
 ## 🧞 Befehle
 

@@ -1,5 +1,7 @@
 export const site = {
     name: "Physio Himmelblau",
+    therapistName: "Martina Kaufmann",
+    therapistQualifications: "MSc · OMT · dipl. Physiotherapeutin",
     legalName: "Physio Himmelblau Kaufmann",
     phone: "+41 79 407 22 44",
     email: "info@physio-himmelblau.ch",

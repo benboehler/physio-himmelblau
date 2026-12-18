@@ -22,14 +22,11 @@ const introduction = "Für Terminanfragen oder Informationen rufen Sie mich an o
         </ContactDetails>
     </div>
 
-    <div class:list={["col-span-12 md:col-span-4", standalone && "mt-8 md:mt-0"]}>
-        <div class="flex flex-col gap-4 h-full">
-            <div class="h-96">
-                <iframe src={site.mapUrl}
-                        class="animate-image w-full h-full rounded-3xl" style="border:0;" allowfullscreen=""
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-        </div>
+    <div class:list={["col-span-12 h-96 md:col-span-4 md:mt-3 md:h-auto", standalone && "mt-8"]}>
+        <iframe src={site.mapUrl}
+                title="Standort von Physio Himmelblau in Bad Zurzach"
+                class="animate-image block w-full h-full rounded-3xl" style="border:0;" allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
 </div>

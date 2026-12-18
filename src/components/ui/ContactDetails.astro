@@ -16,6 +16,12 @@ const links = standalone ? [phone, email] : [email, phone];
     {legal ? site.legalName : site.name}
 </h5>
 <div class={standalone ? "mb-8" : undefined}>
+    {!legal && (
+        <p>
+            {site.therapistName}<br/>
+            {site.therapistQualifications}
+        </p>
+    )}
     <a>
         {site.address.location} <br/>
         {site.address.street} <br/>

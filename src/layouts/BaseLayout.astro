@@ -32,8 +32,6 @@ const pageTitle = title ? title + " | " + site.name : site.name.toLowerCase();
             <link rel="icon" href="/faviconC.ico"/>
         </>
     )}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <meta name="generator" content={Astro.generator}/>
     <title>{pageTitle}</title>
 </head>
@@ -48,11 +46,5 @@ const pageTitle = title ? title + " | " + site.name : site.name.toLowerCase();
 </html>
 
 <style>
-    html,
-    body {
-        margin: 0;
-        width: 100%;
-        min-height: 100%;
-        scroll-behavior: smooth;
-    }
+    html, body { min-height: 100%; }
 </style>

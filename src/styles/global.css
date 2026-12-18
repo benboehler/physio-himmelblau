@@ -1,31 +1,55 @@
 @import "tailwindcss";
 
 @theme {
-  --font-century-gothic: "Questrial", "Century Gothic", "Apple Gothic", "ITC Avant Garde Gothic", sans-serif;
+  --font-sans: "Questrial", "Century Gothic", "Apple Gothic", "ITC Avant Garde Gothic", sans-serif;
+  --color-himmelblau: #55c2e7;
+  --color-navigation: #2c5784;
+  --color-illustration: #e4f0ec;
+  --color-creaocchio: #e23124;
 }
 
 :root {
+  --panel-width: 1152px;
+  --panel-gutter: 1rem;
+  /* ScrollTrigger updates the height when the fixed navigation is present. */
   --bottom-nav-height: 7rem;
+  --bottom-clearance: calc(var(--bottom-nav-height) + 2rem);
 }
 
-:root, body, html {
-  font-family: "Questrial", "Century Gothic", "Apple Gothic", "ITC Avant Garde Gothic", sans-serif !important;
-  overflow-x: clip;
+html,
+body {
   width: 100%;
-}
-
-h1, h2, h3, h4, h5, h6, p, a, span, li, div {
-  font-family: "Questrial", "Century Gothic", "Apple Gothic", "ITC Avant Garde Gothic", sans-serif;
+  margin: 0;
+  overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 html {
-  scroll-padding-bottom: calc(var(--bottom-nav-height, 7rem) + 1.5rem);
+  scroll-padding-bottom: calc(var(--bottom-nav-height) + 1.5rem);
 }
 
 body > footer {
-  padding-bottom: calc(var(--bottom-nav-height, 7rem) + 2rem);
+  padding-bottom: var(--bottom-clearance);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html, body { scroll-behavior: auto !important; }
+  html, body { scroll-behavior: auto; }
+}
+
+@layer components {
+  .section-title {
+    @apply text-4xl md:text-6xl;
+  }
+
+  .section-grid {
+    @apply grid grid-cols-12 gap-4 mt-12 mb-20;
+  }
+
+  .legal-content {
+    @apply max-w-4xl mx-auto px-4 py-8 text-lg hyphens-auto;
+  }
+
+  .legal-content h2 {
+    @apply text-2xl font-bold mb-4;
+  }
 }

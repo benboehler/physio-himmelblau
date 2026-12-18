@@ -4,11 +4,13 @@ import Hero from '../sections/Hero.astro';
 import Offer from '../sections/Offer.astro';
 import About from '../sections/About.astro';
 import Contact from '../sections/Contact.astro';
+import Panels from '../animations/Panels.astro';
 import PinnedPanelsAnimation from '../animations/PinnedPanelsAnimation.astro';
 import AnimateOnScroll from '../animations/AnimateOnScroll.astro';
 ---
 
 <BaseLayout homeWithNavigation>
+    <Panels />
     <PinnedPanelsAnimation />
 
     <div id="container" class="w-full slides-wrapper">

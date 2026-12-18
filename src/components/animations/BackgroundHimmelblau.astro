@@ -38,46 +38,21 @@
 </style>
 
 <script>
-    import { gsap } from "gsap";
-    import { ScrollTrigger } from "gsap/ScrollTrigger";
-    
-    gsap.registerPlugin(ScrollTrigger);
-    
-    let cleanup = () => {};
+    import { gsap, onMotionEnabled, ScrollTrigger } from './scrollMotion';
 
-    function initBackground() {
-        cleanup();
-        const path = document.querySelector(".morph-path");
+    onMotionEnabled(() => {
+        const path = document.querySelector('.morph-path');
         if (!path) return;
-        const media = gsap.matchMedia();
-        media.add('(prefers-reduced-motion: no-preference)', () => {
-        const start = "M 0 0 V 50 Q 50 100 100 50 V 0 z";
-        const end = "M 0 0 V 100 Q 50 100 100 100 V 0 z";
-        
-        let tl = gsap.timeline({
+
+        gsap.timeline({
             scrollTrigger: {
                 start: 0,
                 end: () => Math.max(1, ScrollTrigger.maxScroll(window)),
-                // Numeric scrub smooths scroll input with a short catch-up time.
                 scrub: 0.6,
                 invalidateOnRefresh: true,
-            }
-        });
-        
-        tl.to(path, {
-            attr: { d: start }, 
-            ease: "none"
+            },
         })
-        .to(path, {
-            attr: { d: end },
-            ease: "none"
-        });
-        });
-        cleanup = () => media.revert();
-    }
-
-    initBackground();
-    document.addEventListener('astro:page-load', initBackground);
-    document.addEventListener('astro:before-swap', () => cleanup());
-    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+        .to(path, { attr: { d: "M 0 0 V 50 Q 50 100 100 50 V 0 z" }, ease: "none" })
+        .to(path, { attr: { d: "M 0 0 V 100 Q 50 100 100 100 V 0 z" }, ease: "none" });
+    });
 </script>

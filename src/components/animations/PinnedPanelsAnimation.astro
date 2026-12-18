@@ -1,110 +1,70 @@
-<style is:global>
-    .slides-wrapper { position: relative; }
-    .slides-wrapper .section {
-        width: 100%;
-        min-height: 100svh;
-        position: relative;
-        box-sizing: border-box;
-        /* Keep the final lines above the fixed navigation before fading. */
-        padding-bottom: var(--bottom-clearance);
-    }
-    .section-content { width: 100%; }
-    .section-inner {
-        width: 100%;
-        max-width: var(--panel-width);
-        margin-inline: auto;
-        padding-inline: var(--panel-gutter);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-</style>
-
 <script>
-    import { gsap } from 'gsap';
-    import { ScrollTrigger } from 'gsap/ScrollTrigger';
-    gsap.registerPlugin(ScrollTrigger);
-    let cleanup = () => {};
+    import { gsap, onMotionEnabled, ScrollTrigger } from './scrollMotion';
 
-    function restoreAnchor() {
-        ScrollTrigger.refresh();
-        const anchor = document.getElementById(window.location.hash.slice(1));
-        if (anchor?.closest('.slides-wrapper')) {
-            // Initial hash navigation can run before images and pins have their
-            // final dimensions. Restore it after layout has settled.
-            anchor.scrollIntoView({ behavior: 'instant', block: 'start' });
-        }
+    // Include safe-area padding even when rotation leaves the menu text unchanged.
+    const navigation = document.querySelector<HTMLElement>('[data-bottom-navigation]');
+    if (navigation) {
+        const measure = () => Math.ceil(navigation.getBoundingClientRect().height);
+        const setHeight = (height: number) =>
+            document.documentElement.style.setProperty('--bottom-nav-height', height + 'px');
+        let height = measure();
+        setHeight(height);
+
+        const observer = new ResizeObserver(() => {
+            const next = measure();
+            if (next === height) return;
+            height = next;
+            setHeight(height);
+            // Let ScrollTrigger batch repeated measurements during rotation.
+            ScrollTrigger.refresh(true);
+        });
+        observer.observe(navigation, { box: 'border-box' });
     }
 
-    function initPinnedPanels() {
-        cleanup();
-        const panels = gsap.utils.toArray<HTMLElement>('.slides-wrapper .section');
-        const navigation = document.querySelector<HTMLElement>('[data-bottom-navigation]');
-        let navigationHeight = 0;
-        const measureNavigation = () => {
-            const height = Math.ceil(navigation?.getBoundingClientRect().height ?? 0);
-            if (height === navigationHeight) return;
-            navigationHeight = height;
-            document.documentElement.style.setProperty('--bottom-nav-height', `${height}px`);
-            ScrollTrigger.refresh();
-        };
-        measureNavigation();
-        const navigationObserver = new ResizeObserver(measureNavigation);
-        if (navigation) navigationObserver.observe(navigation);
-        const media = gsap.matchMedia();
-        media.add('(prefers-reduced-motion: no-preference)', () => {
-            panels.forEach((panel, index) => {
-                const content = panel.querySelector<HTMLElement>('.section-content');
-                if (!content) return;
+    onMotionEnabled(() => {
+        const panels = document.querySelectorAll<HTMLElement>('.slides-wrapper .section');
+        if (panels.length < 2) return;
 
-                // Reveal the next panel only after the previous fade completes.
-                const inner = panel.querySelector<HTMLElement>('.section-inner');
-                if (index > 0 && inner) {
-                    gsap.fromTo(inner, { autoAlpha: 0 }, {
-                        autoAlpha: 1,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: panel,
-                            start: 'top 55%',
-                            end: 'top 40%',
-                            scrub: true,
-                            invalidateOnRefresh: true,
-                        },
-                    });
-                }
+        panels.forEach((panel, index) => {
+            const content = panel.querySelector<HTMLElement>('.section-content');
+            if (!content) return;
 
-                if (index === panels.length - 1) return;
-                // Tall panels scroll naturally before their bottom edge is pinned.
-                const transition = gsap.timeline({
+            // Reveal the next panel only after the previous fade completes.
+            const inner = panel.querySelector<HTMLElement>('.section-inner');
+            if (index > 0 && inner) {
+                gsap.fromTo(inner, { autoAlpha: 0 }, {
+                    autoAlpha: 1,
+                    ease: 'none',
                     scrollTrigger: {
                         trigger: panel,
-                        start: 'bottom bottom',
-                        end: () => '+=' + window.innerHeight,
-                        pin: panel,
-                        pinSpacing: false,
-                        // Keep text tied to the scroll position, without delayed
-                        // ghosting after fast scrolling or anchor navigation.
+                        start: 'top 55%',
+                        end: 'top 40%',
                         scrub: true,
                         invalidateOnRefresh: true,
                     },
                 });
-                transition
-                    .fromTo(content, { scale: 1 }, { scale: 0.96, duration: 0.8, ease: 'none' }, 0.2)
-                    // Leave a reading interval at full opacity, then fade over
-                    // 22% of the viewport. No incoming text overlaps this fade.
-                    .fromTo(content, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.22, ease: 'none' }, 0.2);
-            });
-        });
-        cleanup = () => {
-            navigationObserver.disconnect();
-            media.revert();
-        };
-        ScrollTrigger.refresh();
-        if (document.readyState === 'complete') restoreAnchor();
-    }
+            }
 
-    initPinnedPanels();
-    document.addEventListener('astro:page-load', initPinnedPanels);
-    document.addEventListener('astro:before-swap', () => cleanup());
-    window.addEventListener('load', restoreAnchor, { once: true });
+            if (index === panels.length - 1) return;
+            // Tall panels scroll naturally before their bottom edge is pinned.
+            const transition = gsap.timeline({
+                scrollTrigger: {
+                    trigger: panel,
+                    start: 'bottom bottom',
+                    end: () => '+=' + window.innerHeight,
+                    pin: panel,
+                    pinSpacing: false,
+                    // Keep text tied to the scroll position, without delayed
+                    // ghosting after fast scrolling or anchor navigation.
+                    scrub: true,
+                    invalidateOnRefresh: true,
+                },
+            });
+            transition
+                .fromTo(content, { scale: 1 }, { scale: 0.96, duration: 0.8, ease: 'none' }, 0.2)
+                // Leave a reading interval at full opacity, then fade over
+                // 22% of the viewport. No incoming text overlaps this fade.
+                .fromTo(content, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.22, ease: 'none' }, 0.2);
+        });
+    });
 </script>

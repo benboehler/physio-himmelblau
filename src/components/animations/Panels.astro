@@ -1,0 +1,48 @@
+<style is:global>
+    .slides-wrapper { position: relative; }
+    .slides-wrapper .section {
+        width: 100%;
+        min-height: 100svh;
+        position: relative;
+        box-sizing: border-box;
+        /* Keep the final lines above the fixed navigation before fading. */
+        padding-bottom: var(--bottom-clearance);
+    }
+    .section-content { width: 100%; }
+    .section-inner {
+        width: 100%;
+        max-width: var(--panel-width);
+        margin-inline: auto;
+        padding-inline: var(--panel-gutter);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+</style>
+
+<script>
+    // ScrollTrigger refreshes on load. Correct the initial deep link after
+    // layout settles, unless the visitor has already started navigating.
+    const initialHash = location.hash;
+    const target = initialHash && document.getElementById(initialHash.slice(1));
+    if (target && target.closest('.slides-wrapper')) {
+        const controller = new AbortController();
+        const cancel = () => controller.abort();
+        const restore = () => {
+            cancel();
+            if (location.hash === initialHash) {
+                target.scrollIntoView({ behavior: 'instant', block: 'start' });
+            }
+        };
+
+        if (document.readyState === 'complete') {
+            restore();
+        } else {
+            const { signal } = controller;
+            for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange']) {
+                window.addEventListener(event, cancel, { passive: true, signal });
+            }
+            window.addEventListener('load', restore, { once: true, signal });
+        }
+    }
+</script>

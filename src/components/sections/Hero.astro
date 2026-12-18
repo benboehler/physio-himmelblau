@@ -1,6 +1,7 @@
 ---
 import portrait from '../../assets/homePortrait.png';
 import movementAnimation from '../../assets/physio-film.webp?url';
+import movementStill from '../../assets/physio-film-still.webp';
 import ImageCard from "../ui/ImageCard.astro";
 ---
 
@@ -18,7 +19,7 @@ import ImageCard from "../ui/ImageCard.astro";
     <div class="col-span-12 md:col-span-4">
         <ImageCard
             textPosition="below"
-            src={{ url: movementAnimation, width: 640, height: 360 }}
+            src={{ url: movementAnimation, still: movementStill }}
             alt="Eine Comicfigur hinkt mit Rückenschmerzen aus der Praxis und kommt fröhlich zurückgelaufen, macht einen Freudensprung und winkt."
             text="Deiner Gesundheit zu Liebe."
             imgClass="h-96 md:h-96"

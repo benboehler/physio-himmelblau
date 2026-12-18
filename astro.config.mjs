@@ -13,6 +13,7 @@ const homepage = homepages.get(process.env.SITE_MODE ?? 'contact');
 if (!homepage) throw new Error('SITE_MODE muss contact, full oder maintenance sein.');
 
 export default defineConfig({
+  site: 'https://physio-himmelblau.ch',
   image: {
     service: sharpImageService({ webp: { lossless: true } }),
   },

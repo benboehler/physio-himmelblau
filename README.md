@@ -45,6 +45,21 @@ Die Auswahl gilt auch für `pnpm host-deploy`, solange die Variable gesetzt ist.
 AGB, Datenschutz und Impressum bleiben in allen Varianten erreichbar.
 Kontaktdaten stehen in `src/config/site.ts`, die Angebote in `src/data/offers.ts`.
 
+## Suchmaschinen und Linkvorschau
+
+Die Hauptdomain steht in `astro.config.mjs`. Die Seitentitel, Beschreibungen und
+Pfade in `src/config/seo.ts` bestimmen auch den Inhalt von `/sitemap.xml`.
+Die Startseite im Wartungsmodus und die Fehlerseite tragen `noindex`.
+Die regulären Startseiten in `contact` und `full` sind indexierbar.
+Vor der Veröffentlichung von `full` die Platzhaltertexte ersetzen.
+
+Die Linkvorschau verwendet `public/social-preview.png` (1200 × 630 Pixel). Bei einer
+Namens- oder Ortsänderung auch den Text in dieser Grafik aktualisieren.
+
+Der Build erstellt `404.html`. Bei Hostpoint diese Datei als lokale Fehlerseite
+für HTTP 404 hinterlegen, falls der Server sie nicht automatisch ausliefert.
+Der HTTP-Status muss dabei 404 bleiben.
+
 ## 🧞 Befehle
 
 Alle Befehle werden aus dem Stammverzeichnis des Projekts über das Terminal ausgeführt:

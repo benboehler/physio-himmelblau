@@ -4,26 +4,24 @@ import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
 import BackgroundHimmelblau from "../components/animations/BackgroundHimmelblau.astro";
 import StickyFooter from "../components/navigation/StickyFooter.astro";
-import { site } from "../config/site";
+import Seo from "../components/layout/Seo.astro";
+import type { Page } from "../config/seo";
 
 interface Props {
-    title?: string;
+    page?: Exclude<Page, "maintenance">;
     homeWithNavigation?: boolean;
 }
 
-const { title, homeWithNavigation = false } = Astro.props;
-const pageTitle = title ? title + " | " + site.name : site.name.toLowerCase();
+const { page = "home", homeWithNavigation = false } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="de">
+<html lang="de-CH">
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width"/>
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
     <meta name="generator" content={Astro.generator}/>
-    <title>{pageTitle}</title>
+    <Seo page={page} />
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Hauptinhalt</a>

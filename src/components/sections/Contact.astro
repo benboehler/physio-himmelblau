@@ -11,8 +11,10 @@ const { standalone = false } = Astro.props;
 const Heading = standalone ? "h1" : "h2";
 ---
 
-<div id={standalone ? "kontakt" : undefined}
-     class:list={["flex justify-center items-center mb-4", standalone && "scroll-mt-24"]}>
+<div
+    id={standalone ? "kontakt" : undefined}
+    class:list={["flex justify-center items-center mb-4", standalone && "scroll-mt-24"]}
+>
     <Heading class:list={["section-title", !standalone && "text-white"]}>kontakt</Heading>
 </div>
 <div class="section-grid">
@@ -24,11 +26,17 @@ const Heading = standalone ? "h1" : "h2";
     </div>
 
     <div class:list={["col-span-12 h-96 md:col-span-4 md:mt-3 md:h-auto", standalone && "mt-8"]}>
-        <a class="skip-link" href="#fusszeile">Karte überspringen</a>
-        <iframe src={site.mapUrl}
-                title="Standort von Physio Himmelblau in Bad Zurzach"
-                class="animate-image block w-full h-full rounded-3xl" style="border:0;" allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer"></iframe>
+        <a class="skip-link" href="#fusszeile">
+            Karte überspringen
+        </a>
+        <iframe
+            src={site.mapUrl}
+            title="Standort von Physio Himmelblau in Bad Zurzach"
+            class="animate-image block w-full h-full rounded-3xl"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer"
+        ></iframe>
     </div>
 </div>

@@ -2,26 +2,11 @@
 
 Dies ist das Repository für die Physio Himmelblau Website, erstellt mit Astro.
 
-## 🚀 Projektstruktur
+## Einrichtung
 
-Innerhalb deines Astro-Projekts findest du folgende Ordner und Dateien:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── physio_himmelblau_web.png
-│   ├── components
-│   │   └── layout/ContactHome.astro
-│   ├── layouts
-│   │   └── BaseLayout.astro
-│   └── pages
-│       └── index.astro
-├── package.json
-└── deploy.txt
-```
+Node.js 24 und pnpm 10 verwenden. Im Projektordner mit `pnpm install --frozen-lockfile` installieren.
+Für die Browsertests wird unter Windows das lokal installierte Chrome am Standardpfad verwendet.
+Andernfalls einmal `pnpm exec playwright install chromium` ausführen.
 
 ## Startseite auswählen
 
@@ -36,11 +21,11 @@ Remove-Item Env:SITE_MODE
 
 Die Auswahl gilt auch für `pnpm host-deploy`, solange die Variable gesetzt ist.
 
-| SITE_MODE | Startseite |
-| --- | --- |
-| `contact` | Kontaktseite (Standard) |
-| `full` | Vollversion mit Navigation und Angeboten |
-| `maintenance` | Wartungsseite |
+| SITE_MODE     | Startseite                               |
+| ------------- | ---------------------------------------- |
+| `contact`     | Kontaktseite (Standard)                  |
+| `full`        | Vollversion mit Navigation und Angeboten |
+| `maintenance` | Wartungsseite                            |
 
 AGB, Datenschutz und Impressum bleiben in allen Varianten erreichbar.
 Kontaktdaten stehen in `src/config/site.ts`, die Angebote in `src/data/offers.ts`.
@@ -60,37 +45,47 @@ Der Build erstellt `404.html`. Bei Hostpoint diese Datei als lokale Fehlerseite
 für HTTP 404 hinterlegen, falls der Server sie nicht automatisch ausliefert.
 Der HTTP-Status muss dabei 404 bleiben.
 
-## 🧞 Befehle
+## Entwicklung und Qualitätssicherung
 
-Alle Befehle werden aus dem Stammverzeichnis des Projekts über das Terminal ausgeführt:
+| Befehl              | Funktion                                                                            |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `pnpm dev`          | Entwicklungsserver starten                                                          |
+| `pnpm build`        | Gewählten Modus nach `dist/` bauen                                                  |
+| `pnpm preview`      | Letzten Build lokal ansehen                                                         |
+| `pnpm check`        | Astro und TypeScript prüfen                                                         |
+| `pnpm lint`         | ESLint ausführen                                                                    |
+| `pnpm format:check` | Formatierung prüfen                                                                 |
+| `pnpm format`       | Dateien mit Prettier formatieren                                                    |
+| `pnpm test:e2e`     | Bestehenden Build mit Playwright und axe prüfen                                     |
+| `pnpm qa`           | Typen, Lint, Formatierung, Build und Browsertests für den gewählten Modus ausführen |
+| `pnpm audit:site`   | Gewählten Modus bauen und lokal mit Lighthouse in Chrome messen                     |
 
-| Befehl            | Aktion                                           |
-| :---------------- | :----------------------------------------------- |
-| `pnpm install`    | Installiert die Abhängigkeiten                  |
-| `pnpm dev`        | Startet den lokalen Dev-Server (localhost:4321)  |
-| `pnpm build`      | Erstellt die Produktionsseite in `./dist/`      |
-| `pnpm host-deploy` | **Baut die Seite und lädt sie zu Hostpoint hoch** |
-| `pnpm preview`    | Lokale Vorschau des Builds                      |
+Die GitHub Actions in `.github/workflows/quality.yml` prüfen bei Push und Pull Request alle drei Modi.
+Sie veröffentlichen keine Dateien. Playwright verwendet Port 4397 und ersetzt Google Maps im Test durch
+eine lokale Antwort. Der HTML-Bericht liegt in `playwright-report/index.html`. Die bekannten
+Kontrastprobleme der weissen Footerlinks und Abschnittstitel werden protokolliert. Andere von axe
+gemeldete Verstösse lassen den Test fehlschlagen. Lighthouse lädt auch externe Inhalte und schreibt
+den Bericht nach `reports/lighthouse-<modus>.json`.
 
-## 📦 Deployment (Hostpoint)
+## Veröffentlichung bei Hostpoint
 
-Das Deployment erfolgt automatisiert via WinSCP.
+**Der Upload ist unabhängig von den Tests.** `pnpm host-deploy` baut den gewählten Modus, prüft
+lokal die Ausgabedateien und startet WinSCP mit `deploy.txt`. Die Übertragung bricht bei Fehlern ab.
+Die Veröffentlichung erfolgt dateiweise. Vor einem Release den letzten funktionierenden Stand sichern,
+um ihn bei Bedarf erneut hochladen zu können.
 
-### Voraussetzungen
-Um das Deployment von deinem Rechner aus zu starten, müssen folgende Bedingungen erfüllt sein:
+Windows benötigt WinSCP unter `%ProgramFiles(x86)%\WinSCP` sowie den in `deploy.txt` angegebenen
+SSH-Schlüssel und den zugehörigen öffentlichen Schlüssel bei Hostpoint.
+Mit `pnpm deploy:check` den Build und die lokalen Voraussetzungen ohne Verbindung zum Server prüfen.
 
-1.  **WinSCP**: Muss installiert sein (Standardpfad: `C:\Program Files (x86)\WinSCP`).
-2.  **SSH Key**: Dein privater Schlüssel (`id_ed25519`) muss im Ordner `%USERPROFILE%\.ssh\` liegen.
-3.  **Zugriff**: Dein öffentlicher Schlüssel muss im Hostpoint Control Panel hinterlegt sein.
+Für die Kontaktseite in PowerShell:
 
-### Ausführung
-```sh
+```powershell
+$env:SITE_MODE = "contact"
 pnpm host-deploy
 ```
-Dieser Befehl führt zuerst `pnpm build` aus und startet anschließend das WinSCP-Skript (`deploy.txt`), welches die Dateien auf den Server überträgt.
 
-> **Hinweis:** Wir verwenden `host-deploy`, da `pnpm deploy` ein reservierter interner Befehl von pnpm ist. Alternativ würde auch `pnpm run deploy` funktionieren, falls der Name in der `package.json` wieder auf `deploy` geändert wird.
-
-## 👀 Dokumentation
-
-Weitere Informationen zu Astro findest du in der [offiziellen Dokumentation](https://docs.astro.build).
+Nach einem Upload Startseite, Unterseiten und eine unbekannte URL auf der öffentlichen Domain prüfen.
+Die HTTP-Header für CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy und
+Permissions-Policy waren bei der Prüfung am 18.12.2026 auf der Startseite nicht gesetzt.
+Das Hosting verwaltet diese Einstellungen separat. Bei einer CSP die eingebettete Karte mitprüfen.

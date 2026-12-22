@@ -14,8 +14,14 @@ interface Props {
 }
 
 const {
-    src, alt, text, featured = false, textPosition = "above", class: className,
-    imgClass = "h-64 md:h-96", aspectRatio = "object-cover",
+    src,
+    alt,
+    text,
+    featured = false,
+    textPosition = "above",
+    class: className,
+    imgClass = "h-64 md:h-96",
+    aspectRatio = "object-cover",
 } = Astro.props;
 const imageClass = `animate-image w-full h-full rounded-3xl ${aspectRatio}`;
 // Account for the full image width required by object-cover at each card height.
@@ -26,22 +32,42 @@ const sizes = featured
 
 <div class:list={["flex flex-col gap-4", className]}>
     {textPosition === "above" && text && (
-        <div><p class="text-lg text-center">{text}</p></div>
+        <div>
+            <p class="text-lg text-center">{text}</p>
+        </div>
     )}
     <div class={imgClass}>
         {"url" in src ? (
             <picture class="contents">
                 <source media="(prefers-reduced-motion: reduce)" srcset={src.still.src} />
-                <img class={imageClass} src={src.url} width={src.still.width} height={src.still.height}
-                     alt={alt} loading="eager" decoding="async" />
+                <img
+                    class={imageClass}
+                    src={src.url}
+                    width={src.still.width}
+                    height={src.still.height}
+                    alt={alt}
+                    loading="eager"
+                    fetchpriority="low"
+                    decoding="async"
+                />
             </picture>
         ) : (
-            <Image class={imageClass} src={src} alt={alt} format="avif" quality={80}
-                   widths={featured ? [480, 760, 960, 1280, 1520, src.width] : [384, 512, src.width]}
-                   sizes={sizes} loading={featured ? "eager" : "lazy"} />
+            <Image
+                class={imageClass}
+                src={src}
+                alt={alt}
+                format="avif"
+                quality={80}
+                widths={featured ? [480, 760, 960, 1280, 1520, src.width] : [384, 512, src.width]}
+                sizes={sizes}
+                loading={featured ? "eager" : "lazy"}
+                fetchpriority={featured ? "high" : undefined}
+            />
         )}
     </div>
     {textPosition === "below" && text && (
-        <div><p class="text-lg text-center">{text}</p></div>
+        <div>
+            <p class="text-lg text-center">{text}</p>
+        </div>
     )}
 </div>

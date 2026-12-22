@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import logo from "../../assets/physio_himmelblau_web.png";
 
 // On mobile object-cover scales the entire banner to 8rem high before cropping.
-const mobileWidth = 8 * logo.width / logo.height;
+const mobileWidth = (8 * logo.width) / logo.height;
 ---
 
 <!-- ========== HEADER ========== -->

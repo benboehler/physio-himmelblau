@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { site } from "../../config/site";
-import portraitHoch from '../../assets/ueberMichPortrait.png';
+import portraitHoch from "../../assets/ueberMichPortrait.png";
 ---
 
 <div class="flex justify-center items-center mt-12 mb-4">
@@ -11,10 +11,16 @@ import portraitHoch from '../../assets/ueberMichPortrait.png';
     <div class="col-span-12 md:col-span-4">
         <div class="flex flex-col gap-4">
             <div class="h-96 md:h-128">
-                <Image class="animate-image w-full h-full object-cover rounded-3xl" src={portraitHoch}
-                       alt={`Porträt von ${site.therapistName}`} loading="lazy" format="avif" quality={80}
-                       widths={[400, 512, portraitHoch.width]}
-                       sizes="(min-width: 48rem) 25rem, calc(100vw - 2rem)" />
+                <Image
+                    class="animate-image w-full h-full object-cover rounded-3xl"
+                    src={portraitHoch}
+                    alt={`Porträt von ${site.therapistName}`}
+                    loading="lazy"
+                    format="avif"
+                    quality={80}
+                    widths={[400, 512, portraitHoch.width]}
+                    sizes="(min-width: 48rem) 25rem, calc(100vw - 2rem)"
+                />
             </div>
         </div>
     </div>
@@ -23,8 +29,8 @@ import portraitHoch from '../../assets/ueberMichPortrait.png';
         <h3 class="text-xl font-bold mt-3">{site.therapistName}</h3>
         <p class="text-lg mb-8">
             Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut
-            labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores
-            et ea rebum.
+            labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo
+            dolores et ea rebum.
         </p>
         <p class="text-lg mb-8">
             Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut

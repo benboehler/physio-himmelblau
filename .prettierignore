@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+public/
+dist/
+.astro/
+reports/
+playwright-report/
+test-results/

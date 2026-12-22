@@ -1,82 +1,84 @@
 ---
-import MaintenanceLayout from '../../layouts/MaintenanceLayout.astro';
-import creaocchioLogo from '../../assets/creaocchioLogo.svg';
-import background from '../../assets/background.svg';
+import MaintenanceLayout from "../../layouts/MaintenanceLayout.astro";
+import creaocchioLogo from "../../assets/creaocchioLogo.svg";
+import background from "../../assets/background.svg";
 ---
 
 <MaintenanceLayout>
-	<div id="container">
-		<img id="background" src={background.src} width={background.width} height={background.height} alt="" />
-		<main>
-			<section id="hero">
-				<h1>
-					Webseite derzeit in Bearbeitung
-				</h1>
-				<h2>
-					Bitte schauen Sie später noch einmal vorbei!
-				</h2>
-				<a href="https://creaocchio.ch/" target="_blank" rel="noopener noreferrer"
-				><img src={creaocchioLogo.src} width="350" height="48" alt="CreaOcchio GmbH" /></a
-				>
-			</section>
-		</main>
-	</div>
+    <div id="container">
+        <img
+            id="background"
+            src={background.src}
+            width={background.width}
+            height={background.height}
+            alt=""
+        />
+        <main>
+            <section id="hero">
+                <h1>Webseite derzeit in Bearbeitung</h1>
+                <h2>Bitte schauen Sie später noch einmal vorbei!</h2>
+                <a href="https://creaocchio.ch/" target="_blank" rel="noopener noreferrer">
+                    <img src={creaocchioLogo.src} width="350" height="48" alt="CreaOcchio GmbH" />
+                </a>
+            </section>
+        </main>
+    </div>
 </MaintenanceLayout>
 
 <style>
-	#background {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		z-index: -1;
-		filter: blur(100px);
-	}
+    #background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        filter: blur(100px);
+    }
 
-	#container {
-		height: 100%;
-	}
+    #container {
+        height: 100%;
+    }
 
-	main {
-		height: 100%;
-		display: flex;
-		justify-content: center;
-	}
+    main {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+    }
 
-	#hero {
-		display: flex;
-		align-items: center;
-		flex-direction: column;
-		justify-content: center;
-		padding: 16px;
-	}
+    #hero {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        padding: 16px;
+    }
 
-	h1 {
-		font-size: 22px;
-		margin-top: 0.25em;
-	}
+    h1 {
+        font-size: 22px;
+        margin-top: 0.25em;
+    }
 
-	h2 {
-		margin: 0 0 1em;
-		font-weight: normal;
-		color: #111827;
-		font-size: 20px;
-	}
+    h2 {
+        margin: 0 0 1em;
+        font-weight: normal;
+        color: #111827;
+        font-size: 20px;
+    }
 
-	@media screen and (max-width: 768px) {
-		#container {
-			display: flex;
-			flex-direction: column;
-		}
+    @media screen and (max-width: 768px) {
+        #container {
+            display: flex;
+            flex-direction: column;
+        }
 
-		#hero {
-			display: block;
-			padding-top: 10%;
-		}
+        #hero {
+            display: block;
+            padding-top: 10%;
+        }
 
-		h1 {
-			line-height: 1.5;
-		}
-	}
+        h1 {
+            line-height: 1.5;
+        }
+    }
 </style>

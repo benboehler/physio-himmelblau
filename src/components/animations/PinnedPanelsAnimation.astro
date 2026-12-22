@@ -1,12 +1,12 @@
 <script>
-    import { gsap, onMotionEnabled, ScrollTrigger } from './scrollMotion';
+    import { gsap, onMotionEnabled, ScrollTrigger } from "./scrollMotion";
 
     // Include safe-area padding even when rotation leaves the menu text unchanged.
-    const navigation = document.querySelector<HTMLElement>('[data-bottom-navigation]');
+    const navigation = document.querySelector<HTMLElement>("[data-bottom-navigation]");
     if (navigation) {
         const measure = () => Math.ceil(navigation.getBoundingClientRect().height);
         const setHeight = (height: number) =>
-            document.documentElement.style.setProperty('--bottom-nav-height', height + 'px');
+            document.documentElement.style.setProperty("--bottom-nav-height", height + "px");
         let height = measure();
         setHeight(height);
 
@@ -18,31 +18,35 @@
             // Let ScrollTrigger batch repeated measurements during rotation.
             ScrollTrigger.refresh(true);
         });
-        observer.observe(navigation, { box: 'border-box' });
+        observer.observe(navigation, { box: "border-box" });
     }
 
     onMotionEnabled(() => {
-        const panels = document.querySelectorAll<HTMLElement>('.slides-wrapper .section');
+        const panels = document.querySelectorAll<HTMLElement>(".slides-wrapper .section");
         if (panels.length < 2) return;
 
         panels.forEach((panel, index) => {
-            const content = panel.querySelector<HTMLElement>('.section-content');
+            const content = panel.querySelector<HTMLElement>(".section-content");
             if (!content) return;
 
             // Opacity keeps off-screen sections available to assistive technology.
-            const inner = panel.querySelector<HTMLElement>('.section-inner');
+            const inner = panel.querySelector<HTMLElement>(".section-inner");
             if (index > 0 && inner) {
-                gsap.fromTo(inner, { opacity: 0 }, {
-                    opacity: 1,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: panel,
-                        start: 'top 55%',
-                        end: 'top 40%',
-                        scrub: true,
-                        invalidateOnRefresh: true,
+                gsap.fromTo(
+                    inner,
+                    { opacity: 0 },
+                    {
+                        opacity: 1,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: panel,
+                            start: "top 55%",
+                            end: "top 40%",
+                            scrub: true,
+                            invalidateOnRefresh: true,
+                        },
                     },
-                });
+                );
             }
 
             if (index === panels.length - 1) return;
@@ -50,8 +54,8 @@
             const transition = gsap.timeline({
                 scrollTrigger: {
                     trigger: panel,
-                    start: 'bottom bottom',
-                    end: () => '+=' + window.innerHeight,
+                    start: "bottom bottom",
+                    end: () => "+=" + window.innerHeight,
                     pin: panel,
                     pinSpacing: false,
                     // Keep text tied to the scroll position, without delayed
@@ -61,10 +65,10 @@
                 },
             });
             transition
-                .fromTo(content, { scale: 1 }, { scale: 0.96, duration: 0.8, ease: 'none' }, 0.2)
+                .fromTo(content, { scale: 1 }, { scale: 0.96, duration: 0.8, ease: "none" }, 0.2)
                 // Leave a reading interval at full opacity, then fade over
                 // 22% of the viewport. No incoming text overlaps this fade.
-                .fromTo(content, { opacity: 1 }, { opacity: 0, duration: 0.22, ease: 'none' }, 0.2);
+                .fromTo(content, { opacity: 1 }, { opacity: 0, duration: 0.22, ease: "none" }, 0.2);
         });
     });
 </script>

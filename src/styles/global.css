@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 
 @theme {
   --font-sans: "Questrial", "Century Gothic", "Apple Gothic", "ITC Avant Garde Gothic", sans-serif;
@@ -33,7 +33,10 @@ body > footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html, body { scroll-behavior: auto; }
+  html,
+  body {
+    scroll-behavior: auto;
+  }
 }
 
 @layer components {

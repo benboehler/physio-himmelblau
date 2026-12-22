@@ -1,17 +1,17 @@
 <script>
-    import { gsap, onMotionEnabled } from './scrollMotion';
+    import { gsap, onMotionEnabled } from "./scrollMotion";
 
     onMotionEnabled(() => {
-        document.querySelectorAll('.animate-image').forEach((img) => {
+        document.querySelectorAll(".animate-image").forEach((img) => {
             gsap.from(img, {
                 opacity: 0,
                 y: 50,
                 duration: 1,
-                ease: 'power2.out',
+                ease: "power2.out",
                 scrollTrigger: {
                     trigger: img,
-                    start: 'top 90%',
-                    toggleActions: 'play none none none',
+                    start: "top 90%",
+                    toggleActions: "play none none none",
                 },
             });
         });

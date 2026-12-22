@@ -1,12 +1,14 @@
 ---
 import { site } from "../../config/site";
-import portrait from '../../assets/homePortrait.png';
-import movementAnimation from '../../assets/physio-film.webp?url';
-import movementStill from '../../assets/physio-film-still.webp';
+import portrait from "../../assets/homePortrait.png";
+import movementAnimation from "../../assets/physio-film.webp?url";
+import movementStill from "../../assets/physio-film-still.webp";
 import ImageCard from "../ui/ImageCard.astro";
 ---
 
-<h1 class="sr-only">{site.name} – Physiotherapie in {site.address.city}</h1>
+<h1 class="sr-only">
+    {site.name} – Physiotherapie in {site.address.city}
+</h1>
 <div class="section-grid mt-4">
     <div class="col-span-12 md:col-span-8">
         <ImageCard

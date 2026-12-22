@@ -17,23 +17,32 @@ const { page = "home", homeWithNavigation = false } = Astro.props;
 
 <!doctype html>
 <html lang="de-CH">
-<head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width"/>
-    <meta name="generator" content={Astro.generator}/>
-    <Seo page={page} />
-</head>
-<body>
-<a class="skip-link" href="#inhalt">Zum Hauptinhalt</a>
-{homeWithNavigation && <a class="skip-link" href="#kontakt">Direkt zur Terminanfrage</a>}
-<Header/>
-<BackgroundHimmelblau/>
-{homeWithNavigation && <StickyFooter/>}
-<slot/>
-<Footer/>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <Seo page={page} />
+    </head>
+    <body>
+        <a class="skip-link" href="#inhalt">
+            Zum Hauptinhalt
+        </a>
+        {homeWithNavigation && (
+            <a class="skip-link" href="#kontakt">
+                Direkt zur Terminanfrage
+            </a>
+        )}
+        <Header />
+        <BackgroundHimmelblau />
+        {homeWithNavigation && <StickyFooter />}
+        <slot />
+        <Footer />
+    </body>
 </html>
 
 <style>
-    html, body { min-height: 100%; }
+    html,
+    body {
+        min-height: 100%;
+    }
 </style>

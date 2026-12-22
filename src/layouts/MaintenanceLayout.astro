@@ -2,19 +2,23 @@
 import Seo from "../components/layout/Seo.astro";
 import "../styles/global.css";
 ---
+
 <!doctype html>
 <html lang="de-CH">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<Seo page="maintenance" />
-	</head>
-	<body>
-		<slot />
-	</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="generator" content={Astro.generator} />
+        <Seo page="maintenance" />
+    </head>
+    <body>
+        <slot />
+    </body>
 </html>
 
 <style>
-    html, body { height: 100%; }
+    html,
+    body {
+        height: 100%;
+    }
 </style>

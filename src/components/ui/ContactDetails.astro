@@ -4,9 +4,10 @@ import { site } from "../../config/site";
 interface Props {
     standalone?: boolean;
     legal?: boolean;
+    showTherapist?: boolean;
 }
 
-const { standalone = false, legal = false } = Astro.props;
+const { standalone = false, legal = false, showTherapist = !legal } = Astro.props;
 const Heading = standalone ? "h2" : "h3";
 const phone = { label: "Telefon", href: site.phoneHref, value: site.phone };
 const email = { label: "E-Mail", href: "mailto:" + site.email, value: site.email };
@@ -17,14 +18,15 @@ const links = standalone ? [phone, email] : [email, phone];
     {legal ? site.legalName : site.name}
 </Heading>
 <address class:list={["not-italic", standalone && "mb-8"]}>
-    {!legal && (
+    {showTherapist && (
         <p>
-            {site.therapistName}<br/>
+            {site.therapistName}
+            <br />
             {site.therapistQualifications}
         </p>
     )}
-    {site.address.location} <br/>
-    {site.address.street} <br/>
+    {site.address.location} <br />
+    {site.address.street} <br />
     {site.address.postalCode} {site.address.city}
 </address>
 
@@ -34,7 +36,9 @@ const links = standalone ? [phone, email] : [email, phone];
     <>
         <Heading class="text-lg font-bold mt-8">{label}</Heading>
         <div>
-            <a href={href} class="hover:underline">{value}</a>
+            <a href={href} class="hover:underline">
+                {value}
+            </a>
         </div>
     </>
 ))}
